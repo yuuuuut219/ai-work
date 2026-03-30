@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gypsophila | 神祕深藍精品電商</title>
+    <!-- 引入 Google Fonts: Playfair Display & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#001A3D', // 神祕深藍
+                        bronze: '#C5A059',   // 古銅金
+                        luxuryGray: '#F9F9F9' // 輕奢淺灰底色
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 強制所有元件直角 (Sharp) */
+        * { border-radius: 0 !important; }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            scroll-behavior: smooth;
+        }
+
+        /* 滾動條樣式 */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #001A3D; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; }
+
+        /* 首屏輪播動畫 */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 2s ease-in-out, transform 10s ease-out;
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.1);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* 文字切片顯現動畫 */
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            transform: translateY(100%);
+            transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal-text.visible {
+            transform: translateY(0);
+        }
+
+        /* 金色線條 SVG 動畫 */
+        .gold-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 10s linear infinite;
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 2000; }
+        }
+    </style>
+</head>
+<body class="bg-white selection:bg-bronze selection:text-midnight">
+
+    <!-- 導航欄 -->
+    <nav class="fixed w-full z-50 bg-midnight/95 backdrop-blur-md text-white border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="text-2xl font-serif font-bold tracking-[0.25em] text-bronze uppercase">Gypsophila</div>
+            <div class="hidden lg:flex space-x-12 text-[10px] tracking-[0.4em] font-medium uppercase">
+                <a href="#about" class="hover:text-bronze transition-colors">品牌哲學</a>
+                <a href="#collection" class="hover:text-bronze transition-colors">精選系列</a>
+                <a href="#service" class="hover:text-bronze transition-colors">專屬禮遇</a>
+                <a href="#contact" class="hover:text-bronze transition-colors">聯繫門市</a>
+            </div>
+            <button class="border border-bronze text-bronze px-8 py-2 text-[10px] font-bold tracking-[0.2em] hover:bg-bronze hover:text-midnight transition-all duration-500">MEMBER</button>
+        </div>
+    </nav>
+
+    <!-- 首屏 (Hero Section) -->
+    <section class="relative h-screen w-full flex items-center justify-center overflow-hidden bg-midnight">
+        <div id="hero-carousel" class="absolute inset-0 z-0">
+            <!-- 輪播圖 (五種精品風格) -->
+            <div class="hero-slide active" style="background-image: linear-gradient(rgba(0,26,61,0.6), rgba(0,26,61,0.6)), url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&q=80')"></div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0,26,61,0.6), rgba(0,26,61,0.6)), url('https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1920&q=80')"></div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0,26,61,0.6), rgba(0,26,61,0.6)), url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1920&q=80')"></div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0,26,61,0.6), rgba(0,26,61,0.6)), url('https://images.unsplash.com/photo-1611591437281-460bfbe1520e?auto=format&fit=crop&w=1920&q=80')"></div>
+            <div class="hero-slide" style="background-image: linear-gradient(rgba(0,26,61,0.6), rgba(0,26,61,0.6)), url('https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1920&q=80')"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white space-y-8 px-4">
+            <div class="overflow-hidden">
+                <h2 class="reveal-text text-xs md:text-sm font-light tracking-[0.8em] text-bronze uppercase">Refine Your Daily Life</h2>
+            </div>
+            <div class="overflow-hidden">
+                <h1 class="reveal-text text-5xl md:text-8xl font-serif">時尚由你定義</h1>
+            </div>
+            <div class="pt-10 flex justify-center">
+                <a href="#collection" class="group relative px-16 py-5 border border-bronze overflow-hidden">
+                    <span class="relative z-10 text-bronze font-bold tracking-[0.5em] group-hover:text-midnight transition-colors duration-500">START</span>
+                    <div class="absolute inset-0 bg-bronze translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌故事 (About) -->
+    <section id="about" class="relative py-32 bg-midnight text-white overflow-hidden">
+        <!-- SVG 動態流線 -->
+        <svg class="absolute bottom-0 left-0 w-full h-64 opacity-10" viewBox="0 0 1440 320">
+            <path class="gold-line" fill="none" stroke="#C5A059" stroke-width="1" d="M0,160 C320,300 420,0 720,160 C1020,320 1120,20 1440,160 V320 H0 Z" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-24 items-center">
+            <div class="order-2 lg:order-1 relative">
+                <div class="absolute -top-10 -left-10 w-40 h-40 border-l border-t border-bronze/30"></div>
+                <img src="https://images.unsplash.com/photo-1512163143273-bde0e3cc7407?auto=format&fit=crop&w=1000&q=80" alt="設計工藝" class="w-full grayscale hover:grayscale-0 transition-all duration-1000">
+            </div>
+            <div class="order-1 lg:order-2 space-y-10">
+                <div class="space-y-4">
+                    <span class="text-bronze tracking-[0.4em] font-bold text-xs uppercase">Philosophy</span>
+                    <h3 class="text-4xl md:text-5xl font-serif leading-tight">隱於日常的<br><span class="italic text-bronze">神祕奢華</span></h3>
+                </div>
+                <p class="text-gray-400 leading-loose font-light text-lg">
+                    Gypsophila 為現代靈魂而生。我們不追求轉瞬即逝的張揚，而是深耕於每一處細節的質地。從鈦鋼的冷冽到 18K 金的溫潤，我們將工藝轉化為您的第二層肌膚，在任何場合都能自在散發自信。
+                </p>
+                <div class="flex space-x-12">
+                    <div class="text-center">
+                        <p class="text-bronze font-serif text-3xl">Premium</p>
+                        <p class="text-[10px] text-gray-500 tracking-widest mt-2 uppercase">頂級材質選用</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-bronze font-serif text-3xl">Original</p>
+                        <p class="text-[10px] text-gray-500 tracking-widest mt-2 uppercase">獨家原創設計</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精選系列 (Products) -->
+    <section id="collection" class="py-32 bg-luxuryGray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-24 space-y-6">
+                <div class="space-y-4">
+                    <span class="text-bronze tracking-[0.4em] font-bold text-xs uppercase">Curated Collection</span>
+                    <h3 class="text-4xl md:text-5xl font-serif text-midnight">本季精選系列</h3>
+                </div>
+                <p class="text-gray-400 text-sm tracking-widest font-light">01 — 02 NEW ARRIVALS</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <!-- 產品 1: 項鍊 -->
+                <div class="group bg-white border border-gray-100 hover:border-bronze/50 transition-all duration-700">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80" alt="晨露系列微光項鍊" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-midnight/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-10 space-y-6">
+                        <div class="flex justify-between items-center text-[10px] tracking-[0.2em] font-bold">
+                            <span class="text-gray-400 uppercase">Necklace</span>
+                            <span class="text-bronze">NT$ 2,880</span>
+                        </div>
+                        <h4 class="text-xl font-serif text-midnight">晨露系列微光項鍊</h4>
+                        <button class="w-full border border-midnight py-4 text-[10px] font-bold tracking-[0.3em] hover:bg-midnight hover:text-white transition-all duration-300 uppercase">Explore</button>
+                    </div>
+                </div>
+
+                <!-- 產品 2: 戒指 -->
+                <div class="group bg-white border border-gray-100 hover:border-bronze/50 transition-all duration-700">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?auto=format&fit=crop&w=800&q=80" alt="永恆交織細緻戒" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-midnight/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-10 space-y-6">
+                        <div class="flex justify-between items-center text-[10px] tracking-[0.2em] font-bold">
+                            <span class="text-gray-400 uppercase">Ring</span>
+                            <span class="text-bronze">NT$ 1,680</span>
+                        </div>
+                        <h4 class="text-xl font-serif text-midnight">永恆交織細緻戒</h4>
+                        <button class="w-full border border-midnight py-4 text-[10px] font-bold tracking-[0.3em] hover:bg-midnight hover:text-white transition-all duration-300 uppercase">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客戶信任感 -->
+    <section class="py-32 bg-midnight text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-20">
+            <h3 class="text-3xl font-serif">信任與承諾</h3>
+            <div class="grid md:grid-cols-3 gap-16">
+                <div class="space-y-6">
+                    <div class="text-bronze flex justify-center uppercase text-[10px] tracking-widest font-bold">Guarantee</div>
+                    <p class="text-lg font-light italic leading-relaxed text-gray-300">"飾品的品質非常穩固，即使天天佩戴也依然如新，是我最滿意的精品投資。"</p>
+                    <div class="w-10 h-[1px] bg-bronze mx-auto"></div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase">Vicky Wang</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="text-bronze flex justify-center uppercase text-[10px] tracking-widest font-bold">Design</div>
+                    <p class="text-lg font-light italic leading-relaxed text-gray-300">"包裝極具藝術感，打開時就像是在開箱一件珍貴的禮物，設計非常有辨識度。"</p>
+                    <div class="w-10 h-[1px] bg-bronze mx-auto"></div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase">Jasper H.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="text-bronze flex justify-center uppercase text-[10px] tracking-widest font-bold">Service</div>
+                    <p class="text-lg font-light italic leading-relaxed text-gray-300">"客服回覆迅速且專業，預約門市試戴的體驗非常好，沒有任何壓力。"</p>
+                    <div class="w-10 h-[1px] bg-bronze mx-auto"></div>
+                    <p class="text-[10px] tracking-[0.3em] uppercase">Monica Lee</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white pt-32 pb-12 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 gap-16 mb-24">
+            <div>
+                <h4 class="text-2xl font-serif font-bold tracking-widest text-midnight mb-8">GYPSOPHILA</h4>
+                <p class="text-gray-400 text-sm leading-relaxed font-light">
+                    我們致力於捕捉生活中那些細小而閃耀的時刻，將其轉化為永恆。這不僅是飾品，更是您故事的一部分。
+                </p>
+            </div>
+            <div>
+                <h6 class="text-[10px] font-bold tracking-[0.3em] uppercase mb-8">Collection</h6>
+                <ul class="space-y-4 text-xs text-gray-500 font-light">
+                    <li><a href="#" class="hover:text-bronze transition-colors">項鍊系列</a></li>
+                    <li><a href="#" class="hover:text-bronze transition-colors">戒指系列</a></li>
+                    <li><a href="#" class="hover:text-bronze transition-colors">耳飾系列</a></li>
+                </ul>
+            </div>
+            <div>
+                <h6 class="text-[10px] font-bold tracking-[0.3em] uppercase mb-8">Follow Us</h6>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 border border-gray-200 flex items-center justify-center text-[10px] hover:bg-midnight hover:text-white transition-all">INSTAGRAM</a>
+                    <a href="#" class="w-10 h-10 border border-gray-200 flex items-center justify-center text-[10px] hover:bg-midnight hover:text-white transition-all">FACEBOOK</a>
+                </div>
+            </div>
+            <div>
+                <h6 class="text-[10px] font-bold tracking-[0.3em] uppercase mb-8">Newsletter</h6>
+                <div class="space-y-4">
+                    <p class="text-[10px] text-gray-400 tracking-widest">訂閱我們以獲取首發折扣</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email Address" class="w-full bg-luxuryGray border-none px-4 py-3 text-[10px] outline-none">
+                        <button class="bg-midnight text-white px-6 py-3 text-[10px] hover:bg-bronze transition-all uppercase tracking-widest">Join</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 mb-24 grayscale opacity-40 hover:opacity-100 transition-opacity duration-1000">
+            <div class="w-full h-48 bg-gray-200 flex items-center justify-center relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" class="absolute inset-0 w-full h-full object-cover">
+                <span class="relative z-10 text-[10px] tracking-[0.4em] font-bold text-white bg-midnight/50 px-6 py-2">XINYI DISTRICT, TAIPEI</span>
+            </div>
+        </div>
+
+        <div class="text-center text-[10px] text-gray-400 tracking-[0.2em] uppercase pt-12 border-t border-gray-50">
+            © 2024 Gypsophila Fine Jewelry. Crafted for elegance.
+        </div>
+    </footer>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        // 背景輪播邏輯
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 6000); // 6秒換一次背景
+
+        // 滾動偵測文字動畫
+        function animateOnScroll() {
+            const reveals = document.querySelectorAll('.reveal-text');
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.reveal-text').forEach(el => el.classList.add('visible'));
+            }, 300);
+        });
+
+        // 平滑滾動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({
+                        top: target.offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
